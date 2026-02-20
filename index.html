@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benim Sitem</title>
+
+  <style>
+    /* Sayfa arka planı: gradient + ortalama */
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b145e, #0b6b6b);
+      color:#fff;
+    }
+
+    /* Kart */
+    .kart{
+      width: min(420px, 92vw);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      text-align:center;
+
+      /* giriş animasyonu */
+      transform: translateY(10px);
+      opacity: 0;
+      animation: giris 700ms ease forwards;
+    }
+
+    @keyframes giris{
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Profil resmi (yuvarlak) */
+    .avatar{
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.55);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      margin-top: 6px;
+    }
+
+    h1{
+      margin: 14px 0 6px;
+      font-size: 34px;
+      letter-spacing: 0.2px;
+    }
+
+    .alt{
+      margin: 0 0 14px;
+      opacity: 0.9;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Etiketler */
+    .etiketler{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin: 10px 0 18px;
+    }
+
+    .etiket{
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Butonlar */
+    .butonlar{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 6px;
+    }
+
+    .btn{
+      cursor:pointer;
+      border:none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+
+    .btn-primary{
+      background: #00ffcc;
+      color:#081b1b;
+      box-shadow: 0 12px 26px rgba(0, 255, 204, 0.25);
+    }
+
+    .btn-ghost{
+      background: rgba(255,255,255,0.10);
+      color:#fff;
+      border: 1px solid rgba(255,255,255,0.20);
+    }
+
+    /* Hover efektleri */
+    .btn:hover{
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.35);
+      opacity: 0.95;
+    }
+
+    /* Link gibi görünen küçük yazı */
+    .altlink{
+      display:inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: 0.85;
+      text-decoration: none;
+      color: #ffffff;
+      border-bottom: 1px dashed rgba(255,255,255,0.5);
+      padding-bottom: 2px;
+      transition: opacity 180ms ease;
+    }
+    .altlink:hover{ opacity: 1; }
+
+    /* Küçük bilgi kutusu */
+    .bilgi{
+      margin-top: 14px;
+      font-size: 14px;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.45;
+      display:none; /* butonla açılacak */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="kart">
+    <!-- RESİM: Şimdilik internetten örnek bir görsel -->
+    <!-- İstersen bunu kendi fotoğrafınla değiştireceğiz -->
+    <img class="avatar" src="foto.jpg" alt="Profil" />
+
+    <h1>Merhaba 👋</h1>
+    <p class="alt">
+      Ben <b>Begüm</b>. Yazılım öğreniyorum 🚀<br/>
+      Hedefim: güzel projeler yapmak ve GitHub’ı doldurmak.
+    </p>
+
+    <div class="etiketler">
+      <span class="etiket">c</span>
+      <span class="etiket">ruby</span>
+      <span class="etiket">Java</span>
+      <span class="etiket">GitHub</span>
+    </div>
+
+    <div class="butonlar">
+      <button class="btn btn-primary" onclick="selamVer()">Bana Tıkla ✨</button>
+      <button class="btn btn-ghost" onclick="bilgiGoster()">Hakkımda</button>
+    </div>
+
+    <div id="bilgi" class="bilgi">
+      ✅ Ben Begüm Ünsal.20 yaşındayım. On Dokuz Mayıs Üniversitesi 2. sınıf bilgisayar mühendisliği öğrencisiyim.<br/>
+      ✅ Hedeflerim arasında yazılım alanında gelişmek var. İyi bir yazılımcı olmayı hedefliyorum<br/>
+      
+    </div>
+
+    <a class="altlink" href="https://github.com/" target="_blank">GitHub’ı aç</a>
+  </div>
+
+  <script>
+    function selamVer(){
+      alert("Siteme hoşgeldiniz 💖");
+    }
+
+    function bilgiGoster(){
+      const kutu = document.getElementById("bilgi");
+      // açık/kapalı toggle
+      if(kutu.style.display === "block"){
+        kutu.style.display = "none";
+      }else{
+        kutu.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
